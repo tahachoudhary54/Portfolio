@@ -99,3 +99,91 @@ dialog::backdrop {
     scroll-behavior: auto !important;
   }
 }
+
+/* Smooth native dialog entrance/exit transitions */
+dialog.app-gallery-dialog {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    overlay 0.24s allow-discrete,
+    display 0.24s allow-discrete;
+}
+
+dialog.app-gallery-dialog[open] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@starting-style {
+  dialog.app-gallery-dialog[open] {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+}
+
+dialog.app-gallery-dialog::backdrop {
+  background-color: rgba(10, 10, 11, 0);
+  backdrop-filter: blur(0px);
+  transition: background-color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    backdrop-filter 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    overlay 0.24s allow-discrete,
+    display 0.24s allow-discrete;
+}
+
+dialog.app-gallery-dialog[open]::backdrop {
+  background-color: rgba(10, 10, 11, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  dialog.app-gallery-dialog[open]::backdrop {
+    background-color: rgba(10, 10, 11, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes galleryScreenFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.gallery-screen-enter {
+  animation: galleryScreenFade 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gallerySlideNext {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gallerySlidePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.gallery-screen-next {
+  animation: gallerySlideNext 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-screen-prev {
+  animation: gallerySlidePrev 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}

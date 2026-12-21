@@ -18,7 +18,9 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 48);
+      const y = window.scrollY;
+      setScrolled(y > 48);
+      if (y < 120) setActiveId("");
     };
 
     onScroll();
@@ -27,7 +29,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = [...NAV_LINKS.map((l) => l.id), "contact"];
+    const sectionIds = ["hero", ...NAV_LINKS.map((l) => l.id), "contact"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -40,7 +42,8 @@ export function Navbar() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
+          const id = visible[0].target.id;
+          setActiveId(id === "hero" ? "" : id);
         }
       },
       { rootMargin: "-35% 0px -50% 0px", threshold: [0, 0.25, 0.5] }

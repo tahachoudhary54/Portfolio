@@ -83,4 +83,43 @@ export const PROJECTS = [
     imageFit: "screenshot",
     previewType: "editorial-frame",
   },
+  {
+    number: "07",
+    id: "mngwell",
+    title: "MngWell",
+    category: "HACKATHON PROJECT & PERSONAL MANAGEMENT",
+    description:
+      "Hackathon project that organizes important documents, belongings, and daily tasks in one calm, intelligent place—from passports, licences, and policies to property records and renewal reminders.",
+    stack: ["Next.js", "React", "Tailwind CSS", "Hackathon"],
+    liveUrl: "https://mngwell.xyz/",
+    githubUrl: "https://github.com/tahachoudhary54/mng_mobile",
+    apkUrl:
+      "https://github.com/tahachoudhary54/mng_mobile/releases/download/v1.0.0/application-64557f62-150f-4e4a-9200-6d252e1a940a.apk",
+    apkMeta: "v1.0.0 · 76.8 MB",
+    appScreens: [
+      {
+        src: "/images/mngwell-app-splash.jpg",
+        title: "Launch Screen",
+        caption: "Branded entry screen introducing the MngWell Android app.",
+      },
+      {
+        src: "/images/mngwell-app-home.jpg",
+        title: "Home Dashboard",
+        caption: "Expiry alerts, document overview stats, upcoming dates, and quick navigation.",
+      },
+      {
+        src: "/images/mngwell-app-ai.jpg",
+        title: "MngWell AI",
+        caption: "AI assistant with voice input, quick prompts, and auto-locking document access.",
+      },
+      {
+        src: "/images/mngwell-app-documents.jpg",
+        title: "My Documents",
+        caption: "Organized folders, family group sharing, record graph, and consistency checks.",
+      },
+    ],
+    imageSrc: "/images/mngwell.jpg",
+    imageFit: "screenshot",
+    previewType: "editorial-frame",
+  },
 ];
