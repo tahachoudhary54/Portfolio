@@ -352,13 +352,38 @@ export function ProjectCard({ project, reversed = false }) {
           }}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="app-gallery-dialog w-[min(94vw,860px)] max-h-[90vh] overflow-hidden rounded-2xl bg-[#121110] text-[#efe9de] border border-[rgba(239,233,222,0.14)] p-0 m-auto shadow-2xl"
+          className="app-gallery-dialog w-[min(94vw,860px)] max-h-[92svh] md:max-h-[90vh] overflow-hidden rounded-2xl bg-[#121110] text-[#efe9de] border border-[rgba(239,233,222,0.14)] p-0 m-auto shadow-2xl"
         >
           {isGalleryOpen && activeScreen && (
-            <div className="grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-hidden">
+            <div className="flex flex-col md:grid md:grid-cols-12 max-h-[92svh] md:max-h-[90vh] overflow-y-auto md:overflow-hidden">
+              {/* Mobile Top Header (keeps Close button at top on phones) */}
+              <div className="flex md:hidden items-center justify-between gap-3 px-4 py-3 border-b border-[rgba(239,233,222,0.08)] bg-[#121110] sticky top-0 z-10">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="w-3.5 h-[1.5px] bg-[#d4a373] shrink-0" aria-hidden="true" />
+                    <p className="font-mono text-[11px] text-[#9e978e] tabular-nums truncate">
+                      {project.title} · {String(activeScreenIdx + 1).padStart(2, "0")} /{" "}
+                      {String(appScreens.length).padStart(2, "0")}
+                    </p>
+                  </div>
+                </div>
+                <form method="dialog">
+                  <button
+                    type="submit"
+                    aria-label="Close app screenshots"
+                    className="group/close w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.12)] bg-[#181715] text-[#9e978e] hover:text-[#d4a373] hover:bg-[#1f1d1a] hover:border-[rgba(212,163,115,0.45)] active:scale-90 transition-[color,background-color,border-color,transform] duration-200 ease-out"
+                  >
+                    <X
+                      className="w-4 h-4 transition-transform duration-200 ease-out group-hover/close:rotate-90"
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </form>
+              </div>
+
               {/* Left: Phone Mockup Stage */}
-              <div className="md:col-span-6 bg-[#181715] p-6 sm:p-8 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[rgba(239,233,222,0.08)]">
-                <div className="relative h-[min(56vh,520px)] max-h-[520px] aspect-[9/19.5] rounded-[2rem] border-[6px] border-[#0a0a0b] ring-1 ring-[rgba(239,233,222,0.14)] bg-[#0a0a0b] overflow-hidden shadow-2xl">
+              <div className="md:col-span-6 bg-[#181715] px-4 py-5 md:p-8 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[rgba(239,233,222,0.08)]">
+                <div className="relative h-[min(45svh,370px)] md:h-[min(56vh,520px)] aspect-[9/19.5] rounded-[1.75rem] md:rounded-[2rem] border-[5px] md:border-[6px] border-[#0a0a0b] ring-1 ring-[rgba(239,233,222,0.14)] bg-[#0a0a0b] overflow-hidden shadow-2xl">
                   <div
                     key={activeScreen.src}
                     className={`${slideDir === "next" ? "gallery-screen-next" : "gallery-screen-prev"} relative w-full h-full`}
@@ -370,7 +395,7 @@ export function ProjectCard({ project, reversed = false }) {
                         `${project.title} — ${activeScreen.title}`
                       }
                       fill
-                      sizes="280px"
+                      sizes="(max-width: 768px) 220px, 280px"
                       className="object-cover object-top"
                     />
                   </div>
@@ -378,9 +403,10 @@ export function ProjectCard({ project, reversed = false }) {
               </div>
 
               {/* Right: Screen Details, Selector & APK Action */}
-              <div className="md:col-span-6 flex flex-col justify-between p-5 sm:p-7 gap-5 overflow-y-auto">
+              <div className="md:col-span-6 flex flex-col justify-between p-4 sm:p-5 md:p-7 gap-4 md:gap-5 md:overflow-y-auto">
                 <div>
-                  <div className="flex items-start justify-between gap-4 mb-6">
+                  {/* Desktop Header */}
+                  <div className="hidden md:flex items-start justify-between gap-4 mb-6">
                     <div>
                       <div className="flex items-center gap-2 mb-1.5">
                         <span className="w-4 h-[1.5px] bg-[#d4a373]" aria-hidden="true" />
@@ -414,21 +440,54 @@ export function ProjectCard({ project, reversed = false }) {
                   {/* Active Screen Caption */}
                   <div
                     key={`meta-${activeScreen.src}`}
-                    className="gallery-screen-enter mb-6"
+                    className="gallery-screen-enter mb-4 md:mb-6"
                   >
                     <p className="text-sm font-medium text-[#efe9de] mb-1">
                       {activeScreen.title}
                     </p>
                     {activeScreen.caption && (
-                      <p className="text-sm leading-relaxed text-[#9e978e]">
+                      <p className="text-xs sm:text-sm leading-relaxed text-[#9e978e]">
                         {activeScreen.caption}
                       </p>
                     )}
                   </div>
 
-                  {/* Screen Selector List */}
+                  {/* Mobile Compact Horizontal Thumbnail Strip */}
                   {appScreens.length > 1 && (
-                    <div className="space-y-1.5">
+                    <div className="grid grid-cols-4 gap-2 md:hidden">
+                      {appScreens.map((screen, idx) => {
+                        const isActive = idx === activeScreenIdx;
+                        return (
+                          <button
+                            key={screen.src}
+                            type="button"
+                            onClick={() => {
+                              setSlideDir(idx >= activeScreenIdx ? "next" : "prev");
+                              setActiveScreenIdx(idx);
+                            }}
+                            aria-label={`View ${screen.title}`}
+                            className={`relative aspect-[9/14] rounded-lg overflow-hidden border transition-colors duration-200 ${
+                              isActive
+                                ? "border-[#d4a373] ring-1 ring-[#d4a373]/40"
+                                : "border-[rgba(239,233,222,0.12)] opacity-55 hover:opacity-90"
+                            }`}
+                          >
+                            <Image
+                              src={screen.src}
+                              alt=""
+                              fill
+                              sizes="72px"
+                              className="object-cover object-top"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Desktop Screen Selector List */}
+                  {appScreens.length > 1 && (
+                    <div className="hidden md:block space-y-1.5">
                       {appScreens.map((screen, idx) => {
                         const isActive = idx === activeScreenIdx;
                         return (
@@ -474,14 +533,14 @@ export function ProjectCard({ project, reversed = false }) {
                 </div>
 
                 {/* Bottom Navigation + Download */}
-                <div className="pt-4 border-t border-[rgba(239,233,222,0.09)] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-3.5 md:pt-4 border-t border-[rgba(239,233,222,0.09)] flex items-center justify-between gap-2.5">
                   {appScreens.length > 1 ? (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
                         onClick={showPrev}
                         aria-label="Previous screenshot"
-                        className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(239,233,222,0.28)] hover:text-[#d4a373] transition-colors duration-200"
+                        className="w-9 h-9 md:w-8 md:h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(239,233,222,0.28)] hover:text-[#d4a373] transition-colors duration-200"
                       >
                         <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
                       </button>
@@ -489,7 +548,7 @@ export function ProjectCard({ project, reversed = false }) {
                         type="button"
                         onClick={showNext}
                         aria-label="Next screenshot"
-                        className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(239,233,222,0.28)] hover:text-[#d4a373] transition-colors duration-200"
+                        className="w-9 h-9 md:w-8 md:h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(239,233,222,0.28)] hover:text-[#d4a373] transition-colors duration-200"
                       >
                         <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
                       </button>
@@ -504,12 +563,12 @@ export function ProjectCard({ project, reversed = false }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       download
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#efe9de] text-[#121110] px-4 py-2 text-xs font-medium hover:bg-[#d4a373] transition-colors duration-200"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#efe9de] text-[#121110] px-3.5 sm:px-4 py-2.5 md:py-2 text-xs font-medium hover:bg-[#d4a373] transition-colors duration-200 whitespace-nowrap"
                     >
-                      <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      Download APK
+                      <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+                      <span>Download APK</span>
                       {project.apkMeta && (
-                        <span className="font-mono text-[11px] opacity-70 tabular-nums">
+                        <span className="hidden sm:inline font-mono text-[11px] opacity-70 tabular-nums">
                           · {project.apkMeta}
                         </span>
                       )}
