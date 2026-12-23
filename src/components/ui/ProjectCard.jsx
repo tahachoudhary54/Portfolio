@@ -212,7 +212,7 @@ export function ProjectCard({ project, reversed = false }) {
   const activeScreen = appScreens[activeScreenIdx] || null;
 
   return (
-    <article className="project-card group py-10 sm:py-14">
+    <article id={project.id} className="project-card group py-10 sm:py-14 scroll-mt-24">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div className={`lg:col-span-7 ${reversed ? "lg:order-2" : "lg:order-1"}`}>
           <div
@@ -267,10 +267,10 @@ export function ProjectCard({ project, reversed = false }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#efe9de] text-[#121110] px-4 py-2 text-xs font-medium hover:bg-[#d4a373] transition-colors duration-200"
+                className="group/btn inline-flex items-center gap-1.5 rounded-lg bg-[#efe9de] text-[#121110] px-4 py-2 text-xs font-medium hover:bg-[#d4a373] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,color,transform] duration-200 ease-out"
               >
                 Live project
-                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.5} />
               </a>
             )}
             {project.apkUrl && (
@@ -279,13 +279,13 @@ export function ProjectCard({ project, reversed = false }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                className={`group/btn inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-200 ease-out ${
                   project.liveUrl
-                    ? "border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(239,233,222,0.28)] hover:text-[#d4a373]"
+                    ? "border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(212,163,115,0.45)] hover:text-[#d4a373]"
                     : "bg-[#efe9de] text-[#121110] hover:bg-[#d4a373]"
                 }`}
               >
-                <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <Download className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover/btn:translate-y-0.5" strokeWidth={1.5} />
                 Download APK
                 {project.apkMeta && (
                   <span className="font-mono text-[11px] text-[#9e978e] ml-0.5 tabular-nums">
@@ -298,7 +298,7 @@ export function ProjectCard({ project, reversed = false }) {
               <button
                 type="button"
                 onClick={openGallery}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] px-4 py-2 text-xs font-medium hover:border-[rgba(239,233,222,0.28)] hover:text-[#d4a373] transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] px-4 py-2 text-xs font-medium hover:border-[rgba(212,163,115,0.45)] hover:text-[#d4a373] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-200 ease-out"
               >
                 <Smartphone className="w-3.5 h-3.5" strokeWidth={1.5} />
                 App screens
@@ -309,15 +309,15 @@ export function ProjectCard({ project, reversed = false }) {
                 href={project.figmaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                className={`group/btn inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-200 ease-out ${
                   project.liveUrl
-                    ? "border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(239,233,222,0.28)]"
+                    ? "border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(212,163,115,0.45)] hover:text-[#d4a373]"
                     : "bg-[#efe9de] text-[#121110] hover:bg-[#d4a373]"
                 }`}
               >
                 <Figma className="w-3.5 h-3.5" strokeWidth={1.5} />
                 Open in Figma
-                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.5} />
               </a>
             )}
             {project.githubUrl && (
@@ -325,11 +325,11 @@ export function ProjectCard({ project, reversed = false }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] px-4 py-2 text-xs font-medium hover:border-[rgba(239,233,222,0.28)] transition-colors duration-200"
+                className="group/btn inline-flex items-center gap-1.5 rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] px-4 py-2 text-xs font-medium hover:border-[rgba(212,163,115,0.45)] hover:text-[#d4a373] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-200 ease-out"
               >
                 <Github className="w-3.5 h-3.5" strokeWidth={1.5} />
                 GitHub
-                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.5} />
               </a>
             )}
             {!hasLinks && (
@@ -540,17 +540,17 @@ export function ProjectCard({ project, reversed = false }) {
                         type="button"
                         onClick={showPrev}
                         aria-label="Previous screenshot"
-                        className="w-9 h-9 md:w-8 md:h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(239,233,222,0.28)] hover:text-[#d4a373] transition-colors duration-200"
+                        className="group/prev w-9 h-9 md:w-8 md:h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(212,163,115,0.45)] hover:text-[#d4a373] active:scale-95 transition-[border-color,color,transform] duration-200 ease-out"
                       >
-                        <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+                        <ChevronLeft className="w-4 h-4 transition-transform duration-200 ease-out group-hover/prev:-translate-x-0.5" strokeWidth={1.5} />
                       </button>
                       <button
                         type="button"
                         onClick={showNext}
                         aria-label="Next screenshot"
-                        className="w-9 h-9 md:w-8 md:h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(239,233,222,0.28)] hover:text-[#d4a373] transition-colors duration-200"
+                        className="group/next w-9 h-9 md:w-8 md:h-8 inline-flex items-center justify-center rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] hover:border-[rgba(212,163,115,0.45)] hover:text-[#d4a373] active:scale-95 transition-[border-color,color,transform] duration-200 ease-out"
                       >
-                        <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+                        <ChevronRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/next:translate-x-0.5" strokeWidth={1.5} />
                       </button>
                     </div>
                   ) : (
@@ -563,9 +563,9 @@ export function ProjectCard({ project, reversed = false }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       download
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#efe9de] text-[#121110] px-3.5 sm:px-4 py-2.5 md:py-2 text-xs font-medium hover:bg-[#d4a373] transition-colors duration-200 whitespace-nowrap"
+                      className="group/btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#efe9de] text-[#121110] px-3.5 sm:px-4 py-2.5 md:py-2 text-xs font-medium hover:bg-[#d4a373] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,color,transform] duration-200 ease-out whitespace-nowrap"
                     >
-                      <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+                      <Download className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 ease-out group-hover/btn:translate-y-0.5" strokeWidth={1.5} />
                       <span>Download APK</span>
                       {project.apkMeta && (
                         <span className="hidden sm:inline font-mono text-[11px] opacity-70 tabular-nums">

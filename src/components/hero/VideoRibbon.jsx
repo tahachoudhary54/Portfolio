@@ -16,6 +16,7 @@ const projectImagesKey = PROJECTS.filter((p) => p.imageSrc)
 
 export function VideoRibbon({ progressRef, isStageVisible }) {
   const containerRef = useRef(null);
+  const tooltipRef = useRef(null);
   const isStageVisibleRef = useRef(isStageVisible);
   const [webglSupported, setWebglSupported] = useState(true);
 
@@ -75,11 +76,13 @@ export function VideoRibbon({ progressRef, isStageVisible }) {
     const railLine = new THREE.Line(railGeometry, railMaterial);
     scene.add(railLine);
 
-    const projectImages = PROJECTS.filter((p) => p.imageSrc).map((p) => p.imageSrc);
-    const ribbonSources = Array.from(
+    const projectItems = PROJECTS.filter((p) => p.imageSrc);
+    const projectImages = projectItems.map((p) => p.imageSrc);
+    const ribbonItems = Array.from(
       { length: 12 },
-      (_, idx) => projectImages[idx % projectImages.length]
+      (_, idx) => projectItems[idx % projectItems.length]
     );
+    const ribbonSources = ribbonItems.map((p) => p.imageSrc);
 
     const cardWidth = isMobileInit ? 2.15 : 3.1;
     const cardHeight = isMobileInit ? 1.32 : 1.9;
@@ -137,6 +140,7 @@ export function VideoRibbon({ progressRef, isStageVisible }) {
       }
 
       const mesh = new THREE.Mesh(cardGeometry, material);
+      mesh.userData = { project: ribbonItems[idx] };
       scene.add(mesh);
 
       return {
@@ -172,6 +176,68 @@ export function VideoRibbon({ progressRef, isStageVisible }) {
       curve = newCurve;
     };
 
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const meshes = cards.map((c) => c.mesh);
+
+    const getHitProject = (clientX, clientY) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return null;
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(meshes, false);
+      const hit = hits.find(
+        (h) =>
+          h.object.visible &&
+          h.object.material?.uniforms?.uOpacity?.value > 0.08
+      );
+      return hit?.object?.userData?.project ?? null;
+    };
+
+    const hideTooltip = () => {
+      renderer.domElement.style.cursor = "default";
+      if (tooltipRef.current) {
+        tooltipRef.current.style.opacity = "0";
+      }
+    };
+
+    const handlePointerMove = (e) => {
+      if (!isStageVisibleRef.current) {
+        hideTooltip();
+        return;
+      }
+      const project = getHitProject(e.clientX, e.clientY);
+      if (project) {
+        renderer.domElement.style.cursor = "pointer";
+        if (tooltipRef.current) {
+          tooltipRef.current.textContent = `${project.title} ↓`;
+          tooltipRef.current.style.transform = `translate3d(${
+            e.clientX + 14
+          }px, ${e.clientY + 14}px, 0)`;
+          tooltipRef.current.style.opacity = "1";
+        }
+      } else {
+        hideTooltip();
+      }
+    };
+
+    const handleClick = (e) => {
+      if (!isStageVisibleRef.current) return;
+      const project = getHitProject(e.clientX, e.clientY);
+      if (!project) return;
+
+      hideTooltip();
+      const el =
+        document.getElementById(project.id) ||
+        document.getElementById("projects");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    renderer.domElement.addEventListener("pointermove", handlePointerMove);
+    renderer.domElement.addEventListener("pointerleave", hideTooltip);
+    renderer.domElement.addEventListener("click", handleClick);
     window.addEventListener("resize", handleResize);
 
     const animate = () => {
@@ -253,6 +319,9 @@ export function VideoRibbon({ progressRef, isStageVisible }) {
     return () => {
       isDisposed = true;
       window.cancelAnimationFrame(animationFrameId);
+      renderer.domElement.removeEventListener("pointermove", handlePointerMove);
+      renderer.domElement.removeEventListener("pointerleave", hideTooltip);
+      renderer.domElement.removeEventListener("click", handleClick);
       window.removeEventListener("resize", handleResize);
 
       cards.forEach((card) => {
@@ -287,10 +356,18 @@ export function VideoRibbon({ progressRef, isStageVisible }) {
   }
 
   return (
-    <div
-      ref={containerRef}
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      aria-hidden="true"
-    />
+    <>
+      <div
+        ref={containerRef}
+        className="absolute inset-0 w-full h-full"
+        aria-label="Interactive 3D project showcase"
+      />
+      <div
+        ref={tooltipRef}
+        className="pointer-events-none fixed top-0 left-0 z-30 rounded-md border border-[rgba(239,233,222,0.18)] bg-[#121110]/95 px-2.5 py-1 font-mono text-[11px] text-[#efe9de] shadow-lg transition-opacity duration-150 will-change-transform"
+        style={{ opacity: 0 }}
+        aria-hidden="true"
+      />
+    </>
   );
 }

@@ -132,7 +132,7 @@ export function Navbar() {
           <a
             href="#contact"
             onClick={(e) => handleLinkClick(e, "#contact")}
-            className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 active:scale-[0.97] ${
+            className={`rounded-lg px-3.5 py-1.5 text-sm font-medium hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] transition-[background-color,color,transform] duration-200 ease-out ${
               activeId === "contact"
                 ? "bg-[#d4a373] text-[#121110]"
                 : "bg-[#efe9de] text-[#121110] hover:bg-[#d4a373]"

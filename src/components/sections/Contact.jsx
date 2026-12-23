@@ -102,16 +102,16 @@ export function Contact() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${PROFILE.socials.email.address}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#efe9de] text-[#121110] px-5 py-3 text-sm font-medium hover:bg-[#d4a373] transition-colors duration-200"
+                className="group/btn inline-flex items-center gap-2 rounded-lg bg-[#efe9de] text-[#121110] px-5 py-3 text-sm font-medium hover:bg-[#d4a373] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,color,transform] duration-200 ease-out"
               >
                 Send an email
-                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" strokeWidth={1.5} />
               </a>
 
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] px-4 py-3 text-sm font-medium hover:border-[rgba(239,233,222,0.28)] transition-colors duration-200"
+                className="inline-flex items-center gap-2 rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] text-[#efe9de] px-4 py-3 text-sm font-medium hover:border-[rgba(212,163,115,0.45)] hover:text-[#d4a373] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[border-color,color,transform] duration-200 ease-out"
               >
                 {copied ? (
                   <>
@@ -207,10 +207,10 @@ export function Contact() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#efe9de] rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] px-4 py-2.5 hover:bg-[#efe9de] hover:text-[#121110] transition-colors duration-200"
+            className="group/top inline-flex items-center gap-2 text-xs font-medium text-[#efe9de] rounded-lg border border-[rgba(239,233,222,0.14)] bg-[#181715] px-4 py-2.5 hover:bg-[#efe9de] hover:text-[#121110] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-[background-color,color,transform] duration-200 ease-out"
           >
             Back to top
-            <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover/top:-translate-y-0.5" strokeWidth={1.5} />
           </button>
         </div>
       </div>

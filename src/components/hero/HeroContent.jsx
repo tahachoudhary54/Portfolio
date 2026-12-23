@@ -49,8 +49,7 @@ export function HeroContent({ progressRef, isStageVisible }) {
       if (headlineWrapRef.current) {
         headlineWrapRef.current.style.opacity = String(headlineOpacity);
         headlineWrapRef.current.style.transform = `translate3d(0, ${headlineY}px, 0)`;
-        headlineWrapRef.current.style.pointerEvents =
-          headlineOpacity > 0.1 ? "auto" : "none";
+        headlineWrapRef.current.style.pointerEvents = "none";
       }
       if (tahaRef.current) {
         tahaRef.current.style.transform = `translate3d(-${splitOffset}vw, 0, 0)`;
