@@ -59,16 +59,16 @@ export function About() {
         </div>
 
         {/* Top Band: Portrait Card + Bio & Specifications */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-          <div className="lg:col-span-5 reveal-block flex flex-col">
-            <div className="flex-1 flex flex-col rounded-xl border border-[rgba(239,233,222,0.1)] bg-[#181715] p-3">
-              <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-lg bg-[#121110]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-5 reveal-block">
+            <div className="flex flex-col rounded-xl border border-[rgba(239,233,222,0.1)] bg-[#181715] p-3">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-[#121110]">
                 <Image
                   src={PROFILE.portraitSrc}
-                  alt="Portrait of Taha Choudhary"
+                  alt="Taha Choudhary presenting MediAI"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-top"
+                  className="object-cover object-center"
                 />
               </div>
 
@@ -83,7 +83,7 @@ export function About() {
                 ))}
               </div>
 
-              <div className="mt-auto flex items-center justify-between px-3 pt-3 pb-1 border-t border-[rgba(239,233,222,0.08)]">
+              <div className="flex items-center justify-between px-3 pt-3 pb-1 border-t border-[rgba(239,233,222,0.08)]">
                 <div className="flex items-center gap-4">
                   <a
                     href={PROFILE.socials.github.url}
