@@ -62,13 +62,13 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-5 reveal-block">
             <div className="flex flex-col rounded-xl border border-[rgba(239,233,222,0.1)] bg-[#181715] p-3">
-              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-[#121110]">
+              <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#121110]">
                 <Image
                   src={PROFILE.portraitSrc}
-                  alt="Taha Choudhary presenting MediAI"
+                  alt="Portrait of Taha Choudhary"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-center"
+                  className="object-cover object-top"
                 />
               </div>
 
